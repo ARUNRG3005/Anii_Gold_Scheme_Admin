@@ -1,4 +1,6 @@
-# 🏆 ANII Gold Scheme Admin Dashboard
+🏆 ANII Gold Scheme Admin Dashboard
+<img width="1472" height="1960" alt="image" src="https://github.com/user-attachments/assets/cf8fd076-5ead-4fc6-bd6a-82232ba96901" />
+
 
 A premium, highly secure, and feature-rich Web Administration Dashboard for managing gold savings schemes, customer portfolios, payment tracking, KYC verification, and notifications. 
 

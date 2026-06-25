@@ -1,0 +1,57 @@
+/* ============================================================
+   ANII Admin Dashboard — Print Stylesheet
+   ============================================================ */
+
+@media print {
+  /* ── Hide all UI chrome ─────────────────────────────────── */
+  .sidebar,
+  .topnav,
+  .sidebar-overlay,
+  .toast-container,
+  .btn-print,
+  .btn-back,
+  .page-header-right,
+  #globalSearch,
+  .topnav-actions,
+  .topnav-hamburger,
+  .topnav-search     { display: none !important; }
+
+  /* ── Full-width layout ──────────────────────────────────── */
+  body               { background: #fff !important; color: #000 !important; }
+  .main-content      { margin-left: 0 !important; width: 100% !important; }
+  .page-content      { padding: 0 !important; }
+
+  /* ── Receipt card ───────────────────────────────────────── */
+  .receipt-card {
+    box-shadow: none !important;
+    border: 2px solid #b8860b !important;
+    background: #fff !important;
+    color: #000 !important;
+    max-width: 100% !important;
+    border-radius: 0 !important;
+  }
+
+  .receipt-card *    { color: #000 !important; background: transparent !important; }
+
+  .receipt-header {
+    background: #f5f0e0 !important;
+    border-bottom: 2px solid #b8860b !important;
+  }
+
+  .receipt-total {
+    background: #f5f0e0 !important;
+    border: 1px solid #b8860b !important;
+  }
+
+  .receipt-total-value {
+    color: #7a6000 !important;
+  }
+
+  /* ── Page setup ─────────────────────────────────────────── */
+  @page {
+    size: A4 portrait;
+    margin: 15mm 20mm;
+  }
+
+  .receipt-card { page-break-inside: avoid; }
+}

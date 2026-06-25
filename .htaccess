@@ -1,0 +1,26 @@
+# ============================================================
+# ANII Admin Dashboard — Apache Configuration & Security Hardening
+# ============================================================
+
+# Disable Directory Browsing
+Options -Indexes
+
+# Protect Sensitive Configuration Files
+<FilesMatch "^\.">
+    Order allow,deny
+    Deny from all
+</FilesMatch>
+
+<Files "config.php">
+    Order allow,deny
+    Deny from all
+</Files>
+
+<Files "schema.sql">
+    Order allow,deny
+    Deny from all
+</Files>
+
+# Custom Error Pages
+ErrorDocument 403 /anii-admin/403.php
+ErrorDocument 404 /anii-admin/404.php

@@ -1,0 +1,25 @@
+# IDE and Editor Files
+.idea/
+.vscode/
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.swp
+
+# OS Files
+.DS_Store
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+
+# Logs and databases
+*.log
+*.sqlite
+
+# User Uploads (Fallback/Temporary inside project if any)
+# Note: Production uploads are configured to be stored outside the webroot
+uploads/temp/
+uploads/files/*
+!uploads/.htaccess
+!uploads/serve.php

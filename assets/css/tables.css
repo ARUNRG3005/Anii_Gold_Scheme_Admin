@@ -1,0 +1,315 @@
+/* ============================================================
+   ANII Admin Dashboard — Tables CSS
+   (DataTables overrides + custom ANII table theme)
+   ============================================================ */
+
+/* ── Base Table ───────────────────────────────────────────── */
+.table-wrapper {
+  overflow-x: auto;
+  border-radius: var(--radius-card);
+  border: 1px solid var(--color-border);
+}
+
+.data-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13.5px;
+}
+
+.data-table thead th {
+  background: rgba(5, 8, 30, 0.95);
+  color: var(--color-gold-light);
+  font-family: var(--font-display);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  padding: 16px 20px;
+  white-space: nowrap;
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  border-bottom: 2px solid var(--color-gold);
+  cursor: pointer;
+  user-select: none;
+}
+
+.data-table thead th:hover { color: var(--color-gold); }
+
+.data-table thead th.sort-asc::after  { content: ' ↑'; }
+.data-table thead th.sort-desc::after { content: ' ↓'; }
+
+.data-table tbody td {
+  padding: 14px 20px;
+  color: var(--color-text-primary);
+  border-bottom: 1px solid rgba(212, 175, 55, 0.08);
+  vertical-align: middle;
+  transition: var(--transition-fast);
+}
+
+.data-table tbody td:first-child { padding-left: 24px; }
+.data-table tbody td:last-child  { padding-right: 24px; }
+
+/* Alternating rows */
+.data-table tbody tr:nth-child(even) td {
+  background: rgba(24, 30, 70, 0.12);
+}
+
+/* Hover row — gold tint */
+.data-table tbody tr:hover td {
+  background: rgba(212, 175, 55, 0.05) !important;
+}
+
+/* Sticky first column for mobile scroll */
+.data-table.sticky-first thead th:first-child,
+.data-table.sticky-first tbody td:first-child {
+  position: sticky;
+  left: 0;
+  z-index: 2;
+  background: var(--color-surface);
+}
+
+.data-table.sticky-first thead th:first-child {
+  background: var(--color-primary-dark);
+  z-index: 3;
+}
+
+/* ── Customer Photo Cell ──────────────────────────────────── */
+.table-avatar {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.table-avatar img {
+  width: 36px; height: 36px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 2px solid var(--color-border);
+  flex-shrink: 0;
+}
+
+.table-avatar-placeholder {
+  width: 36px; height: 36px;
+  border-radius: 50%;
+  background: var(--color-primary-light);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+  font-size: 13px;
+  color: var(--color-gold);
+  flex-shrink: 0;
+  border: 2px solid var(--color-border);
+}
+
+.table-user-name {
+  font-weight: 600;
+  color: var(--color-text-primary);
+  font-size: 13.5px;
+}
+
+.table-user-sub {
+  font-size: 11px;
+  color: var(--color-text-secondary);
+  margin-top: 1px;
+}
+
+/* ── Mono cells ───────────────────────────────────────────── */
+.cell-mono {
+  font-family: var(--font-mono);
+  font-size: 12px;
+}
+
+.cell-amount {
+  font-family: var(--font-mono);
+  font-weight: 600;
+  color: var(--color-gold);
+}
+
+/* ── Actions Column ───────────────────────────────────────── */
+.table-actions {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  white-space: nowrap;
+}
+
+.table-action-btn {
+  width: 30px; height: 30px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 7px;
+  background: var(--color-primary-dark);
+  border: 1px solid var(--color-border);
+  color: var(--color-text-secondary);
+  cursor: pointer;
+  transition: var(--transition-fast);
+  font-size: 14px;
+  text-decoration: none;
+}
+
+.table-action-btn:hover { border-color: var(--color-gold-dark); color: var(--color-gold); }
+.table-action-btn.danger:hover { border-color: var(--color-danger); color: var(--color-danger); }
+.table-action-btn.success:hover { border-color: var(--color-success); color: var(--color-success); }
+
+/* ── DataTables Overrides ─────────────────────────────────── */
+.dataTables_wrapper {
+  color: var(--color-text-primary);
+}
+
+.dataTables_wrapper .dataTables_length,
+.dataTables_wrapper .dataTables_filter,
+.dataTables_wrapper .dataTables_info,
+.dataTables_wrapper .dataTables_paginate {
+  padding: 12px 16px;
+  font-size: 12px;
+  color: var(--color-text-secondary);
+}
+
+.dataTables_wrapper .dataTables_filter {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.dataTables_wrapper .dataTables_filter input {
+  background: var(--color-primary-dark);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-input);
+  color: var(--color-text-primary);
+  padding: 7px 12px;
+  font-size: 13px;
+  outline: none;
+  margin-left: 4px;
+}
+
+.dataTables_wrapper .dataTables_filter input:focus {
+  border-color: var(--color-gold-dark);
+}
+
+.dataTables_wrapper .dataTables_length select {
+  background: var(--color-primary-dark);
+  border: 1px solid var(--color-border);
+  color: var(--color-text-primary);
+  border-radius: var(--radius-input);
+  padding: 4px 8px;
+  font-size: 13px;
+  outline: none;
+}
+
+.dataTables_wrapper .dataTables_paginate .paginate_button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 30px; height: 30px;
+  border-radius: 7px;
+  background: var(--color-primary-dark);
+  border: 1px solid var(--color-border) !important;
+  color: var(--color-text-secondary) !important;
+  font-size: 12px;
+  cursor: pointer;
+  transition: var(--transition-fast);
+  margin: 0 2px;
+  padding: 0 8px;
+}
+
+.dataTables_wrapper .dataTables_paginate .paginate_button:hover {
+  background: rgba(255,215,0,0.06) !important;
+  border-color: var(--color-gold-dark) !important;
+  color: var(--color-gold) !important;
+}
+
+.dataTables_wrapper .dataTables_paginate .paginate_button.current {
+  background: linear-gradient(135deg, var(--color-gold-dark), var(--color-gold)) !important;
+  color: var(--color-primary-dark) !important;
+  border-color: transparent !important;
+  font-weight: 700;
+}
+
+.dataTables_wrapper .dataTables_paginate .paginate_button.disabled {
+  opacity: 0.4;
+  pointer-events: none;
+}
+
+/* DataTables header sort icons */
+table.dataTable thead .sorting::before,
+table.dataTable thead .sorting::after,
+table.dataTable thead .sorting_asc::before,
+table.dataTable thead .sorting_asc::after,
+table.dataTable thead .sorting_desc::before,
+table.dataTable thead .sorting_desc::after {
+  color: var(--color-gold-dark);
+  opacity: 0.6;
+  font-size: 10px;
+}
+
+/* No data row */
+.dataTables_empty {
+  text-align: center;
+  padding: 40px !important;
+  color: var(--color-text-secondary) !important;
+  font-style: italic;
+}
+
+/* DataTables top/bottom bars */
+.dt-top-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 16px;
+  border-bottom: 1px solid var(--color-border);
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.dt-bottom-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 16px;
+  border-top: 1px solid var(--color-border);
+  font-size: 12px;
+  color: var(--color-text-secondary);
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+/* ── Recent Payments Table ────────────────────────────────── */
+.payments-mini-table tbody td {
+  padding: 9px 14px;
+  font-size: 12.5px;
+}
+
+/* ── Responsive Table ─────────────────────────────────────── */
+@media (max-width: 768px) {
+  .data-table thead { display: none; }
+
+  .data-table tbody tr {
+    display: block;
+    margin-bottom: 12px;
+    background: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-card);
+    overflow: hidden;
+  }
+
+  .data-table tbody td {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px 16px;
+    border-bottom: 1px solid rgba(46,60,138,0.3);
+  }
+
+  .data-table tbody td::before {
+    content: attr(data-label);
+    font-size: 11px;
+    color: var(--color-text-secondary);
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    font-weight: 600;
+    flex-shrink: 0;
+  }
+}

@@ -1,0 +1,8 @@
+# Prevent directory listing
+Options -Indexes
+
+# Deny direct access to any files except serve.php
+<FilesMatch "^(?!serve\.php$).*$">
+    Order allow,deny
+    Deny from all
+</FilesMatch>
